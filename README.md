@@ -56,9 +56,6 @@ To try it from a clone without installing: `claude --plugin-dir ./sourcecheck`.
 
 It only watches. A page Claude read is shown from Claude Code's record, with no request at all. A page Claude did not open (a search hit) is fetched as HTML, in one request, when you open it, and is labelled as not what Claude read. Sourcecheck never fetches a picture, an icon or a script, runs no program, and never changes tool results or Claude's behaviour. If the pane fails, the research carries on.
 
-> [!NOTE]
-> **Coming from Araştırma İzi?** The mod used to be called `arastirma-izi`. On its first start, Sourcecheck copies the trails saved under the old name into its own history. The old files are left untouched.
-
 ## What Sourcecheck sends, runs and stores
 
 - **Runs:** no programs, no scripts, no package installs. Only the plugin's own TypeScript, inside Claude Code.

@@ -20,7 +20,7 @@ import { fitImageBudget, imagesIn } from '../lib/image-budget'
 import { parseSearch } from '../lib/parse-search'
 import { MAX_HTML_BYTES, textToReadable, toReadable, type Readable } from '../lib/readable'
 import { readableFromFetch } from '../lib/page-text'
-import { loadIndex, loadTrace, migrateOldTraces, saveTrace, type IndexEntry } from '../lib/storage'
+import { loadIndex, loadTrace, saveTrace, type IndexEntry } from '../lib/storage'
 import {
   fetchRefFor,
   finishItem,
@@ -707,8 +707,6 @@ export const register: Register = on => {
         await update($, liveAtom, () => ({ isRunning: false, turns: {}, hasAutoOpened: false, hasToasted: false, isFollowing: true }))
         await update($, navAtom, () => ({ screen: 'list', source: 'live' }))
       }
-      // Traces saved before the rename (arastirma-izi) join the history, once.
-      await migrateOldTraces($)
       // Pictures: off unless the person turned them on; drawn as real pixels where the terminal can.
       const imagesOn = (await $.store.get(IMAGES_KEY).catch(() => undefined)) === true
       const imageMode = await detectImageMode($).catch(() => 'blocks' as const)
