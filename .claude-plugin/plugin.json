@@ -1,0 +1,8 @@
+{
+  "name": "sourcecheck",
+  "version": "0.1.0",
+  "description": "A live side pane of Claude's web searches and page reads: what it searched, what it opened, and exactly what the model read.",
+  "author": { "name": "Sourcecheck" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
