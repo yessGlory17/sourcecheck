@@ -17,21 +17,27 @@ Sourcecheck opens Claude's research in a browser beside your terminal. Searches 
   <img alt="Sourcecheck running beside Claude Code: searches appear live, then a page opens in reader mode with its text shown as Claude read it" src="assets/sourcecheck-demo.gif" width="100%">
 </p>
 
-## Try it in one command
+## Install
 
-Requires Claude Code **2.1.287 or later**. There's nothing to install and no dependencies.
+Requires Claude Code **2.1.287 or later**. No dependencies.
+
+In a Claude Code session:
+
+```
+/plugin install sourcecheck --marketplace yessGlory17/sourcecheck
+```
+
+Or from your shell (Claude Code 2.1.292 or later):
 
 ```sh
-claude --plugin-dir ./sourcecheck
+claude plugin install sourcecheck --marketplace yessGlory17/sourcecheck
 ```
+
+On an older version, add the marketplace first: `/plugin marketplace add yessGlory17/sourcecheck`, then `/plugin install sourcecheck@sourcecheck`.
 
 Then ask Claude anything that needs the web, like *"what changed in the latest Node.js release?"* The pane opens by itself on the first search.
 
-To load it in every session:
-
-```sh
-export CLAUDE_CODE_PLUGIN_DIRS="/full/path/to/sourcecheck"
-```
+To try it from a clone without installing: `claude --plugin-dir ./sourcecheck`.
 
 > [!TIP]
 > The pane needs a terminal at least 144 columns wide to open by itself. In a narrower one, a notice appears instead; type `/sourcecheck` to open it anyway.
@@ -52,6 +58,15 @@ It only watches. A page Claude read is shown from Claude Code's record, with no 
 
 > [!NOTE]
 > **Coming from Araştırma İzi?** The mod used to be called `arastirma-izi`. On its first start, Sourcecheck copies the trails saved under the old name into its own history. The old files are left untouched.
+
+## What Sourcecheck sends, runs and stores
+
+- **Runs:** no programs, no scripts, no package installs. Only the plugin's own TypeScript, inside Claude Code.
+- **Pages Claude read:** shown from Claude Code's own WebFetch record. No request is made.
+- **Pages Claude did not open** (a search hit, or a WebFetch that returned only a summary): when the pane shows one, it sends **one HTTP GET for the page's HTML** to that page's own site, through Claude Code's `$.http.fetch`. The request asks for at most 2 MB, uncompressed. Pictures, icons and scripts named in the page are never fetched. Addresses on your own machine or network (IP addresses, `localhost`, `.local`/`.internal` names, non-standard ports) are refused. A call you refused at its permission prompt is never fetched.
+- **Pictures, off by default:** only after `/sourcecheck-images on`, which first asks you to confirm. Every picture is then fetched by [wsrv.nl](https://wsrv.nl), a free, open-source image proxy. wsrv.nl sees your IP address and the address of each picture shown, and keeps logs for 7 days. Nothing else goes to it.
+- **Stores:** each research trail as a JSON file under the plugin's data folder (`CLAUDE_PLUGIN_DATA/traces/`, else `~/.claude/sourcecheck/traces/`), including up to 60,000 characters of what the model read per call; at most 200 trails. `/sourcecheck-bib` writes a bibliography file into the working folder when you run it.
+- **Sends nowhere else:** no analytics, no telemetry, no accounts, no credentials.
 
 ## Commands
 
