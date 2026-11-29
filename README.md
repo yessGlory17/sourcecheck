@@ -13,6 +13,10 @@ Claude says it searched the web. Which pages did it actually open? Did a site bl
 
 Sourcecheck opens Claude's research in a browser beside your terminal. Searches show up as Claude sends them, every page sits under the search that found it, and one click shows the page as Claude read it, readable.
 
+<p align="center">
+  <img alt="Sourcecheck running beside Claude Code: searches appear live, then a page opens in reader mode" src="assets/sourcecheck-demo.gif" width="100%">
+</p>
+
 ## Install
 
 Requires Claude Code **2.1.287 or later**. No dependencies.
