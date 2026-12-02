@@ -1,33 +1,60 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Sourcecheck: see what Claude reads on the web." src="assets/banner-light.svg" width="100%">
-</picture>
+<h1 align="center">Sourcecheck</h1>
 
 <p align="center">
-  <img alt="Claude Code 2.1.287 or later" src="https://img.shields.io/badge/Claude_Code-2.1.287+-17213A?style=flat-square&labelColor=2952CC">
-  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-17213A?style=flat-square&labelColor=2952CC">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-1F8A5B?style=flat-square&labelColor=17213A">
+<b>Claude Code says it read the article. Sometimes it read a "blocked" page.</b><br>
+Sourcecheck shows you every search Claude ran, every page it opened, and the exact text the model received, live, beside your terminal.
 </p>
-
-Claude says it searched the web. Which pages did it actually open? Did a site block it, so that it summarized an error message? Was the sentence it quoted really on the page?
-
-Sourcecheck opens Claude's research in a browser beside your terminal. Searches show up as Claude sends them, every page sits under the search that found it, and one click shows the page as Claude read it, readable.
 
 <p align="center">
-  <img alt="Sourcecheck running beside Claude Code: searches appear live, then a page opens in reader mode" src="assets/sourcecheck-demo.gif" width="100%">
+<img alt="Claude Code 2.1.287 or later" src="https://img.shields.io/badge/Claude_Code-2.1.287+-17213A?style=flat-square&labelColor=2952CC">
+<img alt="MIT license" src="https://img.shields.io/badge/license-MIT-17213A?style=flat-square&labelColor=2952CC">
+<img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-1F8A5B?style=flat-square&labelColor=17213A">
+<img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-1F8A5B?style=flat-square&labelColor=17213A">
 </p>
 
-## Install
-
-Requires Claude Code **2.1.287 or later**. No dependencies.
-
-In a Claude Code session:
+<p align="center">
+<img alt="Sourcecheck running beside Claude Code: searches appear live, then a page opens in reader mode" src="assets/sourcecheck-demo.gif" width="100%">
+</p>
 
 ```
 /plugin install sourcecheck --marketplace yessGlory17/sourcecheck
 ```
 
-Or from your shell (Claude Code 2.1.292 or later):
+<p align="center"><sub>One command inside Claude Code. No dependencies, no telemetry, nothing runs outside Claude Code. <a href="#install">Other install options</a></sub></p>
+
+## The problem
+
+When Claude Code searches the web, your terminal shows a query and a URL. That's it. You don't see:
+
+- **which results it actually opened**, and which it skipped
+- **whether the fetch worked**: a 403, a bot wall or a login page still comes back as "text", and Claude summarizes it
+- **what the model really received**: WebFetch hands Claude the start of a long page plus a *model-written summary* of the rest, so a "quote" may never have been on the page
+
+You trust the answer, cite it, ship it. Sourcecheck lets you check first.
+
+## What you get
+
+| | |
+| :-- | :-- |
+| 🌳 **The whole trail** | Every search and every page Claude opened or skipped, in one tree. Subagents get their own branches. `?` shows why Claude opened a page, `✎` what it took from it. |
+| 🔎 **Failed reads, exposed** | HTTP status, redirects, duration and the verbatim text the model got. If Claude read an error page instead of the article, you see it. |
+| 📖 **Reader mode** | The page exactly as Claude read it, from Claude Code's own record. Nothing is fetched again. On long pages, a marker shows where the real page text ends and the AI summary begins. |
+| ⚡ **Live** | The pane follows Claude from page to page while it researches. |
+| 📚 **Export** | `/sourcecheck-bib` writes everything Claude read as Markdown, BibTeX or plain text. `/sourcecheck-history` reopens any past trail. |
+
+## Install
+
+Requires Claude Code **2.1.287 or later**. In a Claude Code session:
+
+```
+/plugin install sourcecheck --marketplace yessGlory17/sourcecheck
+```
+
+<details>
+<summary>From your shell, an older Claude Code, or a local clone</summary>
+<br>
+
+From your shell (Claude Code 2.1.292 or later):
 
 ```sh
 claude plugin install sourcecheck --marketplace yessGlory17/sourcecheck
@@ -35,35 +62,14 @@ claude plugin install sourcecheck --marketplace yessGlory17/sourcecheck
 
 On an older version, add the marketplace first: `/plugin marketplace add yessGlory17/sourcecheck`, then `/plugin install sourcecheck@sourcecheck`.
 
-Then ask Claude anything that needs the web, like *"what changed in the latest Node.js release?"* The pane opens by itself on the first search.
-
 To try it from a clone without installing: `claude --plugin-dir ./sourcecheck`.
 
+</details>
+
+Then ask Claude anything that needs the web, like *"what changed in the latest Node.js release?"* The pane opens by itself on the first search.
+
 > [!TIP]
-> The pane needs a terminal at least 144 columns wide to open by itself. In a narrower one, a notice appears instead; type `/sourcecheck` to open it anyway.
-
-## Why you'll keep it open
-
-**Check the sources before you trust the answer.** Every search, every page opened and every page skipped stays in one tree. `?` shows why Claude opened a page and `✎` what it took from it. Subagents get their own branches.
-
-**Catch the reads that failed.** Sourcecheck shows Claude Code's own record of each fetch: HTTP status, redirects, duration, and the exact text the model received. When a site blocked Claude, you see that it read an error page, not the article.
-
-**Read the page exactly as Claude read it.** Reader mode shows the text WebFetch handed Claude, taken from Claude Code's own record: headings, highlighted code and tables, with menus left out and links reduced to their text. Nothing is fetched again, so what you read is what Claude read. On a long page you see where the page's own text stops and the model-written summary of the rest begins.
-
-**Follow along live.** While Claude reads, the pane switches to the page it's on, and the page shows as soon as WebFetch returns.
-
-**Take the sources with you.** Export everything Claude read as Markdown, BibTeX or plain text with `/sourcecheck-bib`. Every trail is saved, and `/sourcecheck-history` reopens old ones as the same tree.
-
-It only watches. A page Claude read is shown from Claude Code's record, with no request at all. A page Claude did not open (a search hit) is fetched as HTML, in one request, when you open it, and is labelled as not what Claude read. Sourcecheck never fetches a picture, an icon or a script, runs no program, and never changes tool results or Claude's behaviour. If the pane fails, the research carries on.
-
-## What Sourcecheck sends, runs and stores
-
-- **Runs:** no programs, no scripts, no package installs. Only the plugin's own TypeScript, inside Claude Code.
-- **Pages Claude read:** shown from Claude Code's own WebFetch record. No request is made.
-- **Pages Claude did not open** (a search hit, or a WebFetch that returned only a summary): when the pane shows one, it sends **one HTTP GET for the page's HTML** to that page's own site, through Claude Code's `$.http.fetch`. The request asks for at most 2 MB, uncompressed. Pictures, icons and scripts named in the page are never fetched. Addresses on your own machine or network (IP addresses, `localhost`, `.local`/`.internal` names, non-standard ports) are refused. A call you refused at its permission prompt is never fetched.
-- **Pictures, off by default:** only after `/sourcecheck-images on`, which first asks you to confirm. Every picture is then fetched by [wsrv.nl](https://wsrv.nl), a free, open-source image proxy. wsrv.nl sees your IP address and the address of each picture shown, and keeps logs for 7 days. Nothing else goes to it.
-- **Stores:** each research trail as a JSON file under the plugin's data folder (`CLAUDE_PLUGIN_DATA/traces/`, else `~/.claude/sourcecheck/traces/`), including up to 60,000 characters of what the model read per call; at most 200 trails. `/sourcecheck-bib` writes a bibliography file into the working folder when you run it.
-- **Sends nowhere else:** no analytics, no telemetry, no accounts, no credentials.
+> The pane opens by itself in terminals at least 144 columns wide. In a narrower one, type `/sourcecheck` to open it.
 
 ## Commands
 
@@ -73,9 +79,26 @@ It only watches. A page Claude read is shown from Claude Code's record, with no 
 | `/sourcecheck-history` | Opens the list of saved research trails. |
 | `/sourcecheck-bib [md\|bib\|txt]` | Writes the bibliography to a file in the working folder. |
 | `/sourcecheck-clear` | Resets this session's live trail, after asking. Older trails stay in history. |
-| `/sourcecheck-images [on\|off]` | Shows or hides pictures. Off by default. Shown pictures come through the [wsrv.nl](https://wsrv.nl) proxy; you are told what that means and asked before it turns on. |
+| `/sourcecheck-images [on\|off]` | Shows or hides pictures. Off by default; asks before turning on (see [privacy](#privacy)). |
 
 Click the pane or focus it with <kbd>ctrl</kbd>+<kbd>x</kbd> <kbd>tab</kbd>. Move with <kbd>Tab</kbd> and the arrow keys, press <kbd>Enter</kbd> to open.
+
+## Privacy
+
+**It only watches.** Sourcecheck never changes tool results or Claude's behaviour, runs no programs, and sends no analytics or telemetry. If the pane fails, the research carries on.
+
+<details>
+<summary><b>Exactly what Sourcecheck sends, runs and stores</b></summary>
+<br>
+
+- **Runs:** no programs, no scripts, no package installs. Only the plugin's own TypeScript, inside Claude Code.
+- **Pages Claude read:** shown from Claude Code's own WebFetch record. No request is made.
+- **Pages Claude did not open** (a search hit, or a WebFetch that returned only a summary): when the pane shows one, it sends **one HTTP GET for the page's HTML** to that page's own site, through Claude Code's `$.http.fetch`, and labels it as not what Claude read. The request asks for at most 2 MB, uncompressed. Pictures, icons and scripts named in the page are never fetched. Addresses on your own machine or network (IP addresses, `localhost`, `.local`/`.internal` names, non-standard ports) are refused. A call you refused at its permission prompt is never fetched.
+- **Pictures, off by default:** only after `/sourcecheck-images on`, which first asks you to confirm. Every picture is then fetched by [wsrv.nl](https://wsrv.nl), a free, open-source image proxy. wsrv.nl sees your IP address and the address of each picture shown, and keeps logs for 7 days. Nothing else goes to it.
+- **Stores:** each research trail as a JSON file under the plugin's data folder (`CLAUDE_PLUGIN_DATA/traces/`, else `~/.claude/sourcecheck/traces/`), including up to 60,000 characters of what the model read per call; at most 200 trails. `/sourcecheck-bib` writes a bibliography file into the working folder when you run it.
+- **Sends nowhere else:** no analytics, no telemetry, no accounts, no credentials.
+
+</details>
 
 ## Inside the pane
 
@@ -128,7 +151,7 @@ Fixed at the top of the pane; it stays put while the content scrolls.
 <summary><b>Performance</b></summary>
 <br>
 
-The mod only watches, so it must not slow Claude down. `tests/perf.test.tsx` measures a realistic, heavy session and holds budgets:
+Sourcecheck only watches, so it must not slow Claude down. `tests/perf.test.tsx` measures a realistic, heavy session and holds budgets:
 
 - **Tool calls:** the hook holds each WebSearch/WebFetch call only to pass its result on; the row is recorded in an ordered queue nothing waits on.
 - **Pages:** read from the call's record, not fetched. A 600-paragraph page parses in about 15 ms, and every pattern the parser uses is linear in its input.
@@ -137,7 +160,9 @@ The mod only watches, so it must not slow Claude down. `tests/perf.test.tsx` mea
 
 </details>
 
-## Known limits
+<details>
+<summary><b>Known limits</b></summary>
+<br>
 
 > [!IMPORTANT]
 > **Marks are approximate.** A WebFetch result is Claude's summary, not the page itself. Matching relies on word and short-phrase overlap, not meaning.
@@ -148,6 +173,14 @@ The mod only watches, so it must not slow Claude down. `tests/perf.test.tsx` mea
 - **Sites that run on JavaScript** and pages behind a sign-in give WebFetch little or no text. The pane says so.
 - **Pane width** is capped by Claude Code at 45% of the terminal. Opening by itself needs a terminal at least 144 columns wide.
 - Tested in the terminal (CLI) only.
+
+</details>
+
+## Caught Claude reading the wrong thing?
+
+That's the story this project exists for. [Open an issue](https://github.com/yessGlory17/sourcecheck/issues/new) with a screenshot of the trail: blocked sites, summaries passed off as quotes, pages that were never opened. The best ones go into this README.
+
+Feature requests and bug reports are welcome too. If Sourcecheck saved you from trusting a bad answer, a ⭐ helps other Claude Code users find it.
 
 ## Development
 
